@@ -51,7 +51,9 @@ alias src='source ~/.bashrc'
 alias ssha='eval "$(ssh-agent -s)"'
 
 # windows
-# alias exp='/mnt/c/Windows/explorer.exe'
+alias exp='/mnt/c/Windows/explorer.exe'
+alias vw='vim /mnt/c/Users/zhajiman/.wezterm.lua'
+alias vp='vim /mnt/c/Users/zhajiman/Documents/PowerShell/profile.ps1'
 
 # python
 alias ipy='ipython'
@@ -69,7 +71,6 @@ alias vb='vim ~/.bashrc'
 alias vp='vim ~/.profile'
 alias vt='vim ~/.tmux.conf'
 alias vm='vim ~/.config/mise/config.toml'
-# alias vw='vim /mnt/c/Users/zhajiman/.wezterm.lua'
 
 # mise
 if command -v mise &> /dev/null; then
@@ -116,6 +117,7 @@ fi
 alias pin='pi --no-session'
 alias pic='pi -c'
 alias pir='pi -r'
+export PI_SKIP_VERSION_CHECK=1
 
 # secrets
 [ -f ~/.secrets ] && source ~/.secrets
