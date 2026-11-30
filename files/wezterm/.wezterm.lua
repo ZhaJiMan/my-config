@@ -1,7 +1,7 @@
 local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 
-config.default_prog = { 'pwsh.exe' }
+config.default_prog = { 'pwsh.exe', '-NoLogo' }
 
 config.initial_cols = 120
 config.initial_rows = 32
