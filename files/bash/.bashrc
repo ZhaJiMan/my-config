@@ -1,49 +1,6 @@
-# 返回 git 分支的函数
-function git_branch {
-branch="`git branch 2>/dev/null | grep "^\*" | sed -e "s/^\*\ //"`"
-    if [ "${branch}" != "" ]; then
-        if [ "${branch}" = "(no branch)" ]; then
-            branch="(`git rev-parse --short HEAD`...)"
-        fi
-        echo " ($branch)"
-    fi
-}
-
-# 命令提示符的颜色变量
-GREEN='\[\033[01;32m\]'
-BLUE='\[\033[01;34m\]'
-YELLOW='\[\033[01;33m\]'
-RESET='\[\033[00m\]'
-
-# 给 debian 的命令提示符加上 git 分支
-PS1="${debian_chroot:+($debian_chroot)}${GREEN}\u@\h${RESET}:${BLUE}\w${YELLOW}\$(git_branch)${RESET}\$ "
-
-# 覆盖前面的 xterm
-case "$TERM" in
-    xterm*|rxvt*) PS1="\[\e]0;\u@\h: \w\a\]$PS1";;
-esac
-
-# 自动激活 python 虚拟环境
-function auto_venv {
-    if [[ -n "$VIRTUAL_ENV" && "$VIRTUAL_ENV" -ef "${PWD}/.venv" ]]; then
-        return
-    fi
-
-    local dir="$PWD"
-    while [[ "$dir" != "/" ]]; do
-        if [[ -f "$dir/.venv/bin/activate" ]]; then
-            source "$dir/.venv/bin/activate"
-            return
-        fi
-        dir=$(dirname "$dir")
-    done
-
-    if [[ -n "$VIRTUAL_ENV" ]]; then
-        deactivate
-    fi
-}
-
-PROMPT_COMMAND="auto_venv${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+for f in ~/.bashrc.d/*.sh; do
+    [[ -f $f ]] && source "$f"
+done
 
 # alias
 alias ll='ls -lha'
@@ -58,7 +15,9 @@ alias vp='vim /mnt/c/Users/zhajiman/Documents/PowerShell/profile.ps1'
 # python
 alias ipy='ipython'
 alias pyt='python -m unittest'
+alias de='deactivate'
 alias venv='source .venv/bin/activate'
+alias base='use_venv ~/uv-base/.venv'
 
 # go
 alias gf='go fmt'
