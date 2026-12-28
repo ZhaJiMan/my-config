@@ -142,7 +142,6 @@ enddef
 
 # TODO: TrimeWhiteSpaces
 
-# lsp
 g:lspOpts = {
   ignoreMissingServer: true,  # 忽略找不到的 LSP
   completionMatcher: 'icase',  # 代码补全匹配忽略大小写
